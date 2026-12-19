@@ -1,6 +1,6 @@
 # Matriz 495 interactiva
 
-Espejo dinámico de la matriz 495 y los 72 nombres de **Victor José Vázquez Preciado**.
+Espejo dinámico de la matriz 495 de **Victor José Vázquez Preciado** y los **72 nombres de Dios**.
 El Excel es la fuente de verdad; este repositorio solo lo refleja con una interacción
 más visual: rejilla 45×11 con capas combinables, buscador, ficha por celda y por
 nombre, filtro por ciclo, Solo Eje Z y sonido senoidal opcional en el Hz de la celda.
@@ -51,4 +51,4 @@ python3 -m http.server 8000
 # abrir http://localhost:8000
 ```
 
-Autoría del sistema: Victor José Vázquez Preciado.
+La matriz 495 es sistema de Victor José Vázquez Preciado; los 72 nombres son de Dios.
