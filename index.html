@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matriz 495 interactiva · Victor</title>
+<meta name="description" content="Espejo dinámico de la matriz 495 y los 72 nombres de Victor: rejilla 45×11 con capas combinables.">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <strong>Matriz 495</strong>
+    <span>45×11 · 72 nombres</span>
+  </div>
+  <div class="searchbox">
+    <input id="search" type="search" placeholder="Sentimiento, coordenada o nombre" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+  <div class="segmented" role="group" aria-label="Vista de la rejilla">
+    <button id="viewMapa" type="button">Mapa</button>
+    <button id="viewLegible" type="button">Legible</button>
+  </div>
+  <button id="togglePanel" type="button" class="capas-btn" aria-expanded="false">Capas</button>
+</header>
+
+<section id="panel" class="panel" aria-label="Panel de control">
+  <div class="panel-group">
+    <h2>Modo</h2>
+    <label class="switch"><input type="checkbox" id="modoExcel"> <span>Modo Excel (prioridad original)</span></label>
+    <label class="switch"><input type="checkbox" id="sonido"> <span>Sonido al tocar (Hz de la celda)</span></label>
+  </div>
+  <div class="panel-group" id="capasGroup">
+    <h2>Capas combinables</h2>
+    <div class="chips" id="capas"></div>
+  </div>
+  <div class="panel-group" id="excelGroup" hidden>
+    <h2>Casillas C3:H3 del Excel</h2>
+    <div class="chips" id="excelToggles"></div>
+    <p class="hint">Prioridad de la fórmula: G3 Semitonos &gt; F3 Sentimientos &gt; E3 Emojis &gt; D3 Espejo &gt; Coordenada.</p>
+  </div>
+  <div class="panel-group">
+    <h2>Filtros</h2>
+    <label>Ciclo
+      <select id="ciclo">
+        <option value="0">Todos</option><option value="1">1</option><option value="2">2</option>
+        <option value="3">3</option><option value="4">4</option><option value="5">5</option>
+      </select>
+    </label>
+    <label class="switch"><input type="checkbox" id="soloZ"> <span>Solo Eje Z diagonal</span></label>
+    <label class="switch"><input type="checkbox" id="marcar72" checked> <span>Marcar los 72 nombres ✦</span></label>
+  </div>
+</section>
+
+<main class="layout">
+  <section class="grid-wrap" id="gridWrap" aria-label="Rejilla 45 por 11">
+    <div class="grid" id="grid"></div>
+  </section>
+  <aside class="detail" id="detail" aria-live="polite">
+    <button class="detail-close" id="detailClose" type="button" aria-label="Cerrar ficha">×</button>
+    <div id="detailBody">
+      <h2>Toca una celda</h2>
+      <p>Cada celda es un nodo de tu matriz. Aquí verás su coordenada, espejo, sentimiento, nota, Hz, colores y los nombres que caen en ese ID.</p>
+      <p class="hint">Prueba buscar <button type="button" class="linklike" id="buscarMebahel">Mebahel</button>.</p>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <span>Sistema de Victor José Vázquez Preciado · El Excel es la fuente de verdad; este repo es su espejo dinámico.</span>
+  <span id="conteo"></span>
+</footer>
+
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
