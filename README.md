@@ -31,9 +31,27 @@ Ver `assets/js/formulas.js`.
 python3 scripts/extraer_excel.py ruta/al/archivo.xlsx
 ```
 
-El extractor lee solo `Panel_Control` (etiquetas), `Maestra_495` y `Nombres_72`.
+El extractor soporta el **libro v6 por conceptos** (hojas 03/04/06/08/09/10/11/14,
+pendientes de la 19 y auditoría de la 20) y el formato anterior
+(`Panel_Control`, `Maestra_495`, `Nombres_72`).
 Los IDs 449–494 se muestran como **PENDIENTE**: su catálogo de sentimientos lo
-define Victor, no se inventa.
+define Victor, no se inventa. Tampoco se inventan el canon Lauviah/Laviah,
+los bloques Solfeggio 528–963 ni la entrada 450 del léxico: quedan PENDIENTE
+en el panel «Fuente y pendientes».
+
+## Actualización v6 (2026-12-23)
+
+- Datos regenerados desde el libro v6 de Victor; coordenadas, sentimientos,
+  colores y Hz coinciden con el espejo anterior. Cambios reales: Nith-Haiah y
+  Nithael ahora salen **PENDIENTE** explícito y la columna espejo quedó alineada
+  con `ID_Espejo` (antes venía recorrida una fila). Mebahel intacto.
+- Interfaz: panel plegado «Fuente y pendientes» con la auditoría del libro
+  (10/10 OK) y sus 4 pendientes, sin saturar la rejilla ni micro-patrones.
+- Nota del libro: `02_Panel_Control` B4 trae `#VALUE!` (casillas C3:H3 con texto
+  «Falso»/«verdadero»); es del Excel, no de este espejo, y no se tocó el original.
+- Revisión producción/planeación — Estevan Preciado (IT): extractor v6 + formato
+  anterior, tests verdes, móvil primero. Jose Preciado (Calidad): necesidad del
+  cliente cubierta sin inventar pendientes; sin veto.
 
 ## Pruebas
 
@@ -42,7 +60,8 @@ node tests/test.mjs
 ```
 
 Verifica conteos 495/72, Mebahel (ID 47, %D, NOSTALGIA, C#1 / 42.38 Hz),
-la primera fila espejo MK…MA y el hueco PENDIENTE 449–494.
+la primera fila espejo MK…MA, el hueco PENDIENTE 449–494 y, en v6,
+los 4 pendientes explícitos con auditoría 10/10 OK.
 
 ## Ver en local
 

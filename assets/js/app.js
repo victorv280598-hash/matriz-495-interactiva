@@ -63,6 +63,10 @@ async function cargar() {
     nombresPorId.get(nom.id495).push(nom);
   }
   $('#conteo').textContent = `${nodos.length} nodos · ${nombres.length} nombres · IDs 449–494 PENDIENTE de catálogo`;
+  const audOk = (data.auditoria || []).every((a) => a.estado === 'OK');
+  $('#fuente').textContent = `Fuente: ${data.source_version || 'Excel de Victor'} · auditoría del libro ${audOk ? 'OK (10/10)' : 'revisar'}.`;
+  $('#pendientes').innerHTML = (data.pendientes || [])
+    .map((x) => `<li><strong>${x.pendiente}</strong> — ${x.falta}</li>`).join('');
   pintarControles();
   pintarRejilla();
 }

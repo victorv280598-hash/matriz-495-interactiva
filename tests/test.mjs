@@ -40,4 +40,13 @@ assert.equal(vistaExcel(nodo, { G: false, F: true, E: true, D: true }), 'NOSTALG
 assert.equal(vistaExcel(nodo, { G: false, F: false, E: false, D: true }), 'IH');
 assert.equal(vistaExcel(nodo, { G: false, F: false, E: false, D: false }), '%D');
 
-console.log('OK · 495/72 · Mebahel · espejo MK-MA · PENDIENTE 449-494 · fórmulas');
+// Libro v6: pendientes explícitos y auditoría OK, sin inventar
+assert.equal(data.pendientes.length, 4, '4 pendientes v6');
+assert.ok(data.auditoria.length === 10 && data.auditoria.every((a) => a.estado === 'OK'), 'auditoría v6 OK');
+for (const nombre of ['Nith-Haiah', 'Nithael']) {
+  assert.equal(data.nombres.find((f) => f[1] === nombre)[14], 'PENDIENTE', nombre + ' PENDIENTE');
+}
+// Columna espejo ya alineada con ID_Espejo en v6
+assert.equal(data.maestra[47][20], 'IH', 'espejo Mebahel en datos v6');
+
+console.log('OK · 495/72 · Mebahel · espejo MK-MA · PENDIENTE 449-494 · fórmulas · v6 pendientes/auditoría');
